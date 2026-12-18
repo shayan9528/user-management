@@ -1,0 +1,20 @@
+<%- include('../partials/header', { title: 'User details' }) %>
+<div class="toolbar">
+  <h1>User details</h1>
+  <div class="actions">
+    <a class="button secondary" href="/users">Back to users</a>
+    <a class="button" href="/users/<%= user.id %>/edit">Edit user</a>
+  </div>
+</div>
+<% if (message) { %><div class="alert success"><%= message %></div><% } %>
+<section class="panel">
+  <dl>
+    <dt>ID</dt><dd><%= user.id %></dd>
+    <dt>Name</dt><dd><%= user.name %></dd>
+    <dt>Email</dt><dd><%= user.email %></dd>
+    <dt>Status</dt><dd><span class="status <%= user.status === 'inactive' ? 'inactive' : '' %>"><%= user.status %></span></dd>
+    <dt>Created</dt><dd><%= new Date(user.createdAt).toLocaleString() %></dd>
+    <dt>Last updated</dt><dd><%= new Date(user.updatedAt).toLocaleString() %></dd>
+  </dl>
+</section>
+<%- include('../partials/footer') %>

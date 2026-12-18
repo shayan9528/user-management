@@ -1,0 +1,26 @@
+<%- include('../partials/header', { title }) %>
+<h1><%= title %></h1>
+<% if (error) { %><div class="alert error"><%= error %></div><% } %>
+<form class="panel" method="post" action="<%= action %>">
+  <label for="name">Name</label>
+  <input id="name" name="name" maxlength="100" required value="<%= user.name || '' %>">
+
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" maxlength="255" required value="<%= user.email || '' %>">
+
+  <label for="password">Password <%= isEdit ? '(leave blank to keep current password)' : '' %></label>
+  <input id="password" name="password" type="password" minlength="8" maxlength="72" <%= isEdit ? '' : 'required' %>>
+
+  <% if (isEdit) { %>
+    <label for="status">Status</label>
+    <select id="status" name="status">
+      <option value="active" <%= user.status === 'active' ? 'selected' : '' %>>Active</option>
+      <option value="inactive" <%= user.status === 'inactive' ? 'selected' : '' %>>Inactive</option>
+    </select>
+  <% } %>
+  <div class="form-actions">
+    <button type="submit">Save user</button>
+    <a class="button secondary" href="/users">Cancel</a>
+  </div>
+</form>
+<%- include('../partials/footer') %>
